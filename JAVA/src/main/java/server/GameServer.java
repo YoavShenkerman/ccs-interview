@@ -6,6 +6,8 @@ import java.net.*;
 public class GameServer {
     public static void main(String[] args) {
         int port = 8080;
+        GameLogic setupLogic = new GameLogic();
+        setupLogic.generateSecretCode();
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             System.out.println("Server is running on port " + port);
             while (true) {
