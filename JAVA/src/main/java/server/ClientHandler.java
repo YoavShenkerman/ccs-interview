@@ -25,8 +25,7 @@ class ClientHandler extends Thread {
                 try {
                     out.println("Enter your guess (secret code) or 'exit' to quit: ");
                     int guess = gameLogic.validateGuess(inputLine);
-                    String prefix = "";
-//                     String prefix = gameLogic.generateTimestampPrefix();
+                    String prefix = gameLogic.generateTimestampPrefix();
 
                     if (secretCode == guess) {
                         out.println(prefix + " Congratulations! You guessed correctly!");
