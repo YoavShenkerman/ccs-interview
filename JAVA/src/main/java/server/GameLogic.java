@@ -5,9 +5,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.Random;
 
 public class GameLogic {
-    private static int SECRET_CODE = 1111;
+    private static volatile int SECRET_CODE;
     private final Random random = new Random();
 
+
+    protected int getSecretCode() {
+        return SECRET_CODE;
+    }
     public static int validateGuess(String input) {
         int guess;
 
@@ -56,6 +60,10 @@ public class GameLogic {
             int digit = input % 10;
             reversed = reversed * 10 + digit;
             input = input / 10;
+        }
+
+        while (reversed < 1000) {
+            reversed += 1000;
         }
 
         return reversed;
