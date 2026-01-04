@@ -53,4 +53,18 @@ class GameLogicTest {
                 () -> assertEquals(7777, gameLogic.processCodeLogic(9999), "9999 is even sum, reverses to 9999 (palindrome) -> 7777")
         );
     }
+
+    @Test
+    void testGenerateTimestampPrefix() {
+        String prefix = GameLogic.generateTimestampPrefix();
+
+        assertAll("Timestamp Prefix Tests",
+                // Check the prefix
+                () -> assertTrue(prefix.startsWith("TIME: "), "Prefix should start with 'TIME:'"),
+
+                // Check format
+                () -> assertTrue(prefix.matches("TIME: \\d{2}:\\d{2}:\\d{2}"),
+                        "Format should be 'TIME: HH:mm:ss'")
+        );
+    }
 }

@@ -1,5 +1,7 @@
 package server;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Random;
 
 public class GameLogic {
@@ -108,11 +110,9 @@ public class GameLogic {
 
     // GenerateTimestampPrefix generates a textual prefix containing the current time
     public static String generateTimestampPrefix() {
-        long timestamp = System.currentTimeMillis() / 1000; // Convert to seconds
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+        String timestamp = LocalDateTime.now().format(formatter);
         String prefix = "TIME: " + timestamp;
-        new Thread(() -> {
-            String message = String.format("this is my prefix: %s", prefix);
-        }).start();
         return prefix;
     }
 }
