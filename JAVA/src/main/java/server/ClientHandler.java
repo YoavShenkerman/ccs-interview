@@ -56,8 +56,11 @@ class ClientHandler extends Thread {
             int secretCode = gameLogic.getSecretCode();
 
             while ((inputLine = in.readLine()) != null) {
-                if ("exit".equalsIgnoreCase(inputLine.trim())) break;
-
+                String trimmedInput = inputLine.trim().toLowerCase();
+                if ("end".equals(trimmedInput) || "exit".equals(trimmedInput)) {
+                    broadcast("System: " + playerName + " quit the game. Closing connection...");
+                    break;
+                }
                 synchronized (allPlayers) {
                     if (!gameStarted) {
                         out.println("Wait for more players...");
@@ -70,23 +73,27 @@ class ClientHandler extends Thread {
                 }
 
                 int guess = GameLogic.validateGuess(inputLine);
-                String prefix = GameLogic.generateTimestampPrefix();
-
                 if (guess == -1) {
                     out.println("Invalid input. 4 digits only.");
                     continue;
                 }
 
-                broadcast(prefix + " [" + playerName + "] guessed: " + inputLine);
-
+                broadcast(GameLogic.generateTimestampPrefix() + " [" + playerName + "] guessed: " + inputLine);
                 if (secretCode == guess) {
-                    broadcast("System: " + playerName + " WON! The code was " + secretCode);
-                    resetGame();
-                    break;
+                    broadcast("--------------------------------------------------");
+                    broadcast("BINGO! " + playerName + " won! The code was " + secretCode);
+                    broadcast("Starting a NEW ROUND immediately... Good luck!");
+                    broadcast("--------------------------------------------------");
+
+                    secretCode = gameLogic.generateSecretCode();
+                    synchronized (allPlayers) {
+                        turnIndex = 0;
+                        broadcast("New round started! It's " + playerNames.get(0) + "'s turn.");
+                    }
                 } else {
                     synchronized (allPlayers) {
                         turnIndex = (turnIndex + 1) % maxPlayers;
-                        broadcast("System: Incorrect. Now it's " + playerNames.get(turnIndex) + "'s turn.");
+                        broadcast("Incorrect. Next turn: " + playerNames.get(turnIndex));
                     }
                 }
             }
